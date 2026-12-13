@@ -9,6 +9,7 @@ import {
 } from "@/data/arikel";
 import { Navbar } from "@/app/components/Navbar";
 import Footer from "@/app/components/Footer";
+import { IoEyeSharp } from "react-icons/io5";
 
 export function generateStaticParams() {
   return artikel.map((a) => ({ slug: a.slug }));
@@ -68,12 +69,21 @@ export default async function DetailBeritaPage({
             <p className="mt-4 text-lg text-neutral-600">{data.ringkasan}</p>
 
             {/* meta */}
-            <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 border-y border-neutral-300 py-4 text-sm text-neutral-600">
-              <span className="font-bold text-neutral-900">
-                oleh {data.penulis}
-              </span>
-              <span>{formatTanggal(data.tanggal)}</span>
-              <span>{data.menitBaca} menit baca</span>
+            <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 border-y border-neutral-300 py-4 text-sm text-neutral-600 justify-between">
+              <div className="flex flex-row gap-4">
+                <span className="font-bold text-neutral-900">
+                  oleh {data.penulis}
+                </span>
+                <span>{formatTanggal(data.tanggal)}</span>
+                <span>{data.menitBaca} menit baca</span>
+              </div>
+              <div className="flex flex-row gap-1 justify-center items-center">
+                <span className="font-bold">View</span>
+                <div className="flex px-2 py-1 rounded bg-red-500 flex-row items-center gap-2">
+                  <IoEyeSharp className="text-white text-xl " />
+                  <span className="text-lg text-white">{data.views}</span>
+                </div>
+              </div>
             </div>
 
             {/* gambar utama */}
@@ -97,12 +107,15 @@ export default async function DetailBeritaPage({
                     <div key={i}>
                       <p>{blok}</p>
 
-                      {/* kutipan (opsional) disisipkan setelah paragraf ke-2 */}
-                      {i === 1 && data.kutipan && (
-                        <blockquote className="my-8 border-l-4 border-[#c0392b] pl-6 text-2xl font-bold leading-snug text-neutral-900">
-                          “{data.kutipan}”
-                        </blockquote>
-                      )}
+                      {data.kutipan
+                        ?.filter((k) => k.setelah === i)
+                        .map((k) => (
+                          <blockquote
+                            key={k.teks}
+                            className="my-8 border-l-4 border-[#c0392b] pl-6 text-2xl font-bold leading-snug text-neutral-900">
+                            “{k.teks}”
+                          </blockquote>
+                        ))}
                     </div>
                   );
                 }

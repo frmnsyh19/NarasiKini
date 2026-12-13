@@ -22,12 +22,13 @@ export type Artikel = {
   slug: string;
   kategori: Kategori;
   judul: string;
+  views: number;
   ringkasan: string;
   gambar: string;
   tanggal: string; // ISO: YYYY-MM-DD
   penulis: string;
   menitBaca: number;
-  kutipan?: string;
+  kutipan?: { teks: string; setelah: number }[];
   isi: Blok[];
   keteranganGambar?: string; // caption foto utama (opsional)
 };
@@ -42,31 +43,50 @@ export const formatTanggal = (iso: string) =>
 
 export const artikel: Artikel[] = [
   // new news
+
   {
-    slug: "harga-cabai-rawit-merah-tembus-rp97-ribu-per-kg",
+    slug: "harga-bahan-pokok-naik-pedagang-pasar-kebayoran-lama",
     kategori: "Nasional",
+    views: 10,
     judul:
-      "Harga Cabai Rawit Merah Tembus Rp97 Ribu per Kg, Masyarakat Diminta Pantau Harga Pangan",
+      "Harga Bahan Pokok Mengalami Kenaikan, Pedagang di Pasar Kebayoran Lama Ungkap Kondisi Penjualan",
     ringkasan:
-      "Berdasarkan data PIHPS Nasional Bank Indonesia, harga cabai rawit merah tercatat Rp97.550 per kilogram pada Senin (23/11/2026), sementara komoditas pangan lain ikut bergerak.",
-    gambar: "/berita/cabai-1.jpg",
+      "Kenaikan harga cabai, beras, dan minyak goreng di Pasar Kebayoran Lama membuat pembeli lebih cermat mengatur pengeluaran dan pedagang menyesuaikan harga jual.",
+    gambar: "/berita/bahanpokok-1.jpg",
     keteranganGambar:
-      "Cabai merah dan bawang merah di salah satu pasar tradisional.",
-    tanggal: "2026-11-23",
-    penulis: "Redaksi Narasi Kini",
-    menitBaca: 1,
+      "Pedagang melayani pembeli di lapak sayur dan bahan pokok.",
+    tanggal: "2026-12-13",
+    penulis: "Maulana Ishaq",
+    menitBaca: 2,
+    kutipan: [
+      {
+        teks: "Kalau harga dari pemasok naik, kami juga harus menyesuaikan harga jual. Sekarang pembeli biasanya lebih banyak bertanya soal harga sebelum membeli. Ada juga yang mengurangi jumlah belanjaannya,” ujar salah seorang pedagang saat ditemui di Pasar Kebayoran Lama.",
+        setelah: 6,
+      },
+    ],
     isi: [
-      "JAKARTA, NARASI KINI — Harga sejumlah bahan pangan pokok di pasar tradisional Indonesia mengalami pergerakan pada Senin (23/11/2026). Berdasarkan data Pusat Informasi Harga Pangan Strategis (PIHPS) Nasional Bank Indonesia, harga cabai rawit merah tercatat mencapai Rp97.550 per kilogram.",
-      "Selain cabai rawit merah, harga bawang merah di tingkat pedagang eceran secara nasional tercatat sebesar Rp40.950 per kilogram, sedangkan bawang putih mencapai Rp40.200 per kilogram. Sementara itu, harga cabai merah keriting berada di angka Rp82.000 per kilogram.",
-      "Untuk komoditas lainnya, harga daging ayam ras tercatat sebesar Rp38.500 per kilogram, telur ayam ras Rp29.250 per kilogram, dan beras kualitas medium berada pada kisaran Rp16.600 hingga Rp16.650 per kilogram.",
-      "Pergerakan harga tersebut menunjukkan bahwa sejumlah komoditas pangan masih mengalami perubahan harga di tingkat pasar. Kondisi ini menjadi perhatian masyarakat, khususnya dalam memenuhi kebutuhan sehari-hari.",
-      "Data harga tersebut dihimpun berdasarkan pemantauan PIHPS Nasional Bank Indonesia pada Senin (23/11/2026) pukul 10.00 WIB.",
-      "Sumber: PIHPS Nasional Bank Indonesia melalui Pantau.com.",
+      "JAKARTA, NARASI KINI — Kenaikan harga sejumlah bahan pokok menjadi perhatian masyarakat pada Minggu (13/12/2026), khususnya bagi pembeli dan pedagang di Pasar Kebayoran Lama, Jakarta Selatan. Beberapa komoditas seperti cabai, beras, dan minyak goreng mengalami perubahan harga yang berdampak terhadap aktivitas jual beli serta pengeluaran masyarakat.",
+      "Berdasarkan pantauan di kawasan Pasar Kebayoran Lama, aktivitas jual beli masih berlangsung seperti biasa. Sejumlah pedagang terlihat menawarkan berbagai kebutuhan pokok kepada pembeli yang datang untuk memenuhi kebutuhan rumah tangga.",
+      "Perubahan harga bahan pokok menjadi salah satu hal yang dikeluhkan sebagian masyarakat. Kenaikan harga tersebut membuat pembeli harus lebih cermat dalam mengatur pengeluaran, terutama untuk kebutuhan sehari-hari.",
+      "Salah seorang pedagang bahan pokok di Pasar Kebayoran Lama mengungkapkan bahwa perubahan harga barang dagangan dipengaruhi oleh harga pasokan dari distributor. Kondisi tersebut membuat pedagang harus menyesuaikan harga jual kepada konsumen.",
+      {
+        foto: "/berita/bahanpokok-2.jpg",
+        keterangan: "Pedagang menata cabai merah di lapaknya.",
+      },
+      "“Kalau harga dari pemasok naik, kami juga harus menyesuaikan harga jual. Sekarang pembeli biasanya lebih banyak bertanya soal harga sebelum membeli. Ada juga yang mengurangi jumlah belanjaannya,” ujar salah seorang pedagang saat ditemui di Pasar Kebayoran Lama.",
+      "Menurut pedagang tersebut, perubahan harga juga dapat memengaruhi jumlah pembelian masyarakat. Jika sebelumnya pembeli dapat membeli bahan pokok dalam jumlah lebih banyak, kini sebagian konsumen memilih membeli sesuai kebutuhan dan kemampuan masing-masing.",
+      "Di sisi lain, masyarakat berharap harga kebutuhan pokok dapat kembali stabil agar tidak semakin membebani pengeluaran rumah tangga. Kestabilan harga dinilai penting karena bahan pokok merupakan kebutuhan yang harus dipenuhi setiap hari.",
+      {
+        foto: "/berita/bahanpokok-3.jpg",
+        keterangan: "Suasana pembeli dan pedagang di lorong pasar tradisional.",
+      },
+      "Kenaikan harga bahan pokok menjadi perhatian bersama, baik bagi pedagang maupun konsumen. Oleh karena itu, pemantauan harga dan ketersediaan pasokan di pasar perlu terus dilakukan agar kebutuhan masyarakat tetap terpenuhi dengan harga yang terjangkau.",
     ],
   },
   {
     slug: "prabowo-serahkan-dua-nama-calon-wapres-ke-mpr",
     kategori: "Nasional",
+    views: 10,
     judul:
       "Prabowo Dijadwalkan Serahkan Dua Nama Calon Wapres ke MPR, Proses Pergantian Gibran Berlanjut",
     ringkasan:
@@ -89,6 +109,7 @@ export const artikel: Artikel[] = [
   },
   {
     slug: "pon-pantai-2026-resmi-digelar-di-ancol-jakarta",
+    views: 7,
     kategori: "Olahraga",
     judul: "PON Pantai 2026 Resmi Digelar di Ancol, Jakarta",
     ringkasan:
@@ -111,6 +132,7 @@ export const artikel: Artikel[] = [
   {
     slug: "ai-agent-jadi-ancaman-baru-kemkomdigi-dan-bssn-perkuat-keamanan-siber",
     kategori: "Teknologi",
+    views: 15,
     judul:
       "AI Agent Jadi Ancaman Baru, Kemkomdigi dan BSSN Perkuat Keamanan Siber Nasional",
     ringkasan:
@@ -133,6 +155,7 @@ export const artikel: Artikel[] = [
   {
     slug: "antrean-shuttle-tmii-mengular-banyak-yang-jalan-kaki",
     kategori: "Peristiwa",
+    views: 20,
     judul:
       "Antrean Mobilitas di TMII Mengular, Banyak yang Akhirnya Jalan Kaki",
     ringkasan:
@@ -159,6 +182,7 @@ export const artikel: Artikel[] = [
   {
     slug: "jamaah-umrah-gagal-berangkat-siapa-yang-disalahkan",
     kategori: "Peristiwa",
+    views: 15,
     judul: "Jamaah Umrah Gagal Berangkat, Siapa yang Disalahkan?",
     ringkasan:
       "Ratusan jamaah umrah tertahan di Bandara Soekarno-Hatta karena miskomunikasi jadwal keberangkatan antara pihak travel dan jamaah.",
@@ -168,8 +192,14 @@ export const artikel: Artikel[] = [
     tanggal: "2026-11-20",
     penulis: "Maulana Ishaq",
     menitBaca: 2,
-    kutipan:
-      "Untuk keberangkatan umrah pada hari Jumat tanggal 20 November 2026 dibatalkan dan kami akan mencari tanggal pengganti secepatnya.",
+    kutipan: [
+      {
+        teks: "Untuk keberangkatan umrah pada hari Jumat tanggal 20 November 2026 dibatalkan dan kami akan mencari tanggal pengganti secepatnya.",
+        setelah: 1,
+      },
+    ],
+    // kutipan:
+    //   "Untuk keberangkatan umrah pada hari Jumat tanggal 20 November 2026 dibatalkan dan kami akan mencari tanggal pengganti secepatnya.",
     isi: [
       "JAKARTA, NARASI KINI — Rombongan jamaah umrah dari sebuah perusahaan travel di Jakarta menunggu kepastian keberangkatan. Para jamaah sudah lama menunggu sejak pukul 07.00 WIB hingga 19.00 WIB, tanpa ada informasi lagi dari pihak travel tentang proses keberangkatan umrah yang sedang berlangsung.",
       "Alhasil, ratusan jamaah umrah menunggu di sekitar area Bandara Soekarno-Hatta dan tidak diizinkan masuk ke pesawat. Setelah menunggu informasi lebih lanjut, pihak travel akhirnya menjelaskan duduk persoalan kegagalan keberangkatan yang menjadi perbincangan dalam situasi ini.",
@@ -184,6 +214,7 @@ export const artikel: Artikel[] = [
   },
   {
     slug: "crane-proyek-hotel-mega-kuningan-patah",
+    views: 12,
     kategori: "Peristiwa",
     judul:
       "Crane Proyek Hotel di Mega Kuningan Patah, Satu Pekerja Meninggal Dunia",
@@ -204,6 +235,7 @@ export const artikel: Artikel[] = [
   },
   {
     slug: "atlet-disabilitas-meriahkan-jalan-sehat-tmii",
+    views: 8,
     kategori: "Olahraga",
     judul:
       "Olahraga Tanpa Batas, Atlet Disabilitas Ikut Meriahkan Jalan Sehat di TMII",
@@ -226,6 +258,7 @@ export const artikel: Artikel[] = [
   {
     slug: "serangan-siber-sasar-sektor-perbankan-ojk",
     kategori: "Teknologi",
+    views: 10,
     judul:
       "Lebih dari 1,2 Juta Serangan Siber Sasar Sektor Perbankan Indonesia, OJK Minta Bank Tingkatkan Keamanan",
     ringkasan:
