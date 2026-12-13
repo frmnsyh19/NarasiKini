@@ -47,7 +47,7 @@ export const artikel: Artikel[] = [
   {
     slug: "harga-bahan-pokok-naik-pedagang-pasar-kebayoran-lama",
     kategori: "Nasional",
-    views: 10,
+    views: 21,
     judul:
       "Harga Bahan Pokok Mengalami Kenaikan, Pedagang di Pasar Kebayoran Lama Ungkap Kondisi Penjualan",
     ringkasan:
