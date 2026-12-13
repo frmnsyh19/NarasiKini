@@ -81,7 +81,7 @@ export default async function DetailBeritaPage({
                   {data.menitBaca} menit
                 </span>
               </div>
-              <div className="flex flex-row gap-1 justify-end mt-3 items-center">
+              <div className="flex flex-row gap-1 justify-end mt-3 lg:mt-0 items-center">
                 <span className="font-bold">View</span>
                 <div className="flex px-2 py-1 rounded bg-red-500 flex-row items-center gap-2">
                   <IoEyeSharp className="text-white text-sm lg:text-xl " />
