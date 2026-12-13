@@ -69,19 +69,25 @@ export default async function DetailBeritaPage({
             <p className="mt-4 text-lg text-neutral-600">{data.ringkasan}</p>
 
             {/* meta */}
-            <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 border-y border-neutral-300 py-4 text-sm text-neutral-600 justify-between">
-              <div className="flex flex-row gap-4">
-                <span className="font-bold text-neutral-900">
+            <div className="mt-6 flex lg:flex-row flex-col lg:gap-x-4 lg:gap-y-2 border-y border-neutral-300 py-4 text-sm text-neutral-600 justify-between">
+              <div className="flex flex-row gap-2 lg:gap-4">
+                <span className="font-bold lg:text-base text-sm text-neutral-900">
                   oleh {data.penulis}
                 </span>
-                <span>{formatTanggal(data.tanggal)}</span>
-                <span>{data.menitBaca} menit baca</span>
+                <span className="text-sm lg:text-base">
+                  {formatTanggal(data.tanggal)}
+                </span>
+                <span className="text-sm lg:text-base">
+                  {data.menitBaca} menit
+                </span>
               </div>
-              <div className="flex flex-row gap-1 justify-center items-center">
+              <div className="flex flex-row gap-1 justify-end mt-3 items-center">
                 <span className="font-bold">View</span>
                 <div className="flex px-2 py-1 rounded bg-red-500 flex-row items-center gap-2">
-                  <IoEyeSharp className="text-white text-xl " />
-                  <span className="text-lg text-white">{data.views}</span>
+                  <IoEyeSharp className="text-white text-sm lg:text-xl " />
+                  <span className="lg:text-lg text-sm text-white">
+                    {data.views}
+                  </span>
                 </div>
               </div>
             </div>
