@@ -10,6 +10,7 @@ export const filterKategori = [
   "Olahraga",
   "Teknologi",
   "Peristiwa",
+  "Kuliner",
 ] as const;
 
 export type Kategori = Exclude<(typeof filterKategori)[number], "Semua">;
@@ -43,11 +44,51 @@ export const formatTanggal = (iso: string) =>
 
 export const artikel: Artikel[] = [
   // new news
+  {
+    slug: "jajanan-tradisional-tetap-punya-tempat-di-hati-masyarakat",
+    kategori: "Kuliner",
+    judul:
+      "Di Tengah Maraknya Makanan Kekinian, Jajanan Tradisional Tetap Punya Tempat di Hati Masyarakat",
+    ringkasan:
+      "Meski makanan kekinian terus bermunculan, jajanan tradisional seperti klepon, onde-onde, dan serabi masih punya pelanggan setia dan mulai berinovasi untuk menarik generasi muda.",
+    gambar: "/berita/kuliner-1.jpeg",
+    keteranganGambar: "Aneka jajanan tradisional Indonesia.",
+    tanggal: "2026-12-18",
+    penulis: "Redaksi Narasi Kini",
+    menitBaca: 2,
+    views: 24,
+    kutipan: [
+      {
+        teks: "Makanan seperti ini harus tetap dipertahankan karena sudah menjadi bagian dari budaya kita.",
+        setelah: 6,
+      },
+    ],
+    isi: [
+      "JAKARTA, NARASI KINI — Berbagai makanan kekinian terus bermunculan dan menarik perhatian masyarakat, khususnya kalangan anak muda. Mulai dari dessert modern, minuman dengan berbagai varian rasa, hingga camilan yang viral di media sosial. Namun, di tengah perkembangan tren kuliner tersebut, jajanan tradisional Indonesia ternyata masih memiliki penggemarnya sendiri.",
+      {
+        foto: "/berita/kuliner-2.jpeg",
+        keterangan: "Jajanan tradisional yang dijual di pasar.",
+      },
+      "Klepon, onde-onde, kue lapis, serabi, hingga getuk merupakan beberapa contoh jajanan tradisional yang masih mudah ditemukan di pasar tradisional maupun pedagang kaki lima.",
+      "Makanan tersebut tidak hanya menawarkan cita rasa yang khas, tetapi juga menyimpan nilai budaya dan kenangan tersendiri bagi masyarakat. Sebagian orang bahkan mengingat jajanan tradisional sebagai makanan yang menemani masa kecil mereka.",
+      "Keberadaan jajanan tradisional juga menunjukkan bahwa makanan sederhana tetap dapat menarik perhatian di tengah banyaknya pilihan kuliner modern.",
+      "Salah seorang pedagang jajanan tradisional mengungkapkan bahwa makanan tradisional masih memiliki pelanggan yang rutin membeli dagangannya.",
+      "“Biasanya ada pembeli yang memang sudah langganan. Ada juga anak-anak muda yang membeli karena penasaran dengan jajanan tradisional. Menurut saya, makanan seperti ini harus tetap dipertahankan karena sudah menjadi bagian dari budaya kita,” ungkapnya.",
+      "Selain mempertahankan cita rasa asli, sejumlah pelaku usaha kuliner juga mulai melakukan inovasi agar jajanan tradisional semakin menarik. Beberapa di antaranya menghadirkan variasi warna, bentuk, dan isian tanpa meninggalkan ciri khas makanan tersebut.",
+      {
+        foto: "/berita/kuliner-3.jpeg",
+        keterangan:
+          "Variasi jajanan tradisional dengan tampilan yang lebih menarik.",
+      },
+      "Fenomena ini memperlihatkan bahwa kuliner tradisional tidak harus tertinggal oleh perkembangan zaman. Dengan kreativitas dan inovasi, makanan khas Indonesia tetap memiliki peluang untuk dikenal oleh generasi muda.",
+      "Pada akhirnya, makanan tradisional bukan hanya tentang rasa, melainkan juga tentang warisan budaya yang perlu dijaga keberadaannya. Di tengah banyaknya pilihan makanan modern, jajanan tradisional tetap memiliki cerita dan keistimewaan yang tidak mudah tergantikan.",
+    ],
+  },
 
   {
     slug: "harga-bahan-pokok-naik-pedagang-pasar-kebayoran-lama",
     kategori: "Nasional",
-    views: 21,
+    views: 63,
     judul:
       "Harga Bahan Pokok Mengalami Kenaikan, Pedagang di Pasar Kebayoran Lama Ungkap Kondisi Penjualan",
     ringkasan:

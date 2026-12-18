@@ -21,6 +21,7 @@ import {
 
 import { FcMediumPriority } from "react-icons/fc";
 import { FcGlobe } from "react-icons/fc";
+import { MdFastfood } from "react-icons/md";
 type Menu = {
   label: string;
   href: string;
@@ -33,6 +34,7 @@ const ikonKategori: Record<Kategori, IconType> = {
   Olahraga: FaFutbol,
   Teknologi: FaMicrochip,
   Peristiwa: FaBullhorn,
+  Kuliner: MdFastfood,
 };
 
 // tiap kategori mengarah ke berita TERBARU di kategori itu
